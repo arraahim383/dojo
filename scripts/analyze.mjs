@@ -1,5 +1,5 @@
-// Runs native Stockfish (STOCKFISH env var, default /usr/games/stockfish) at depth 20 over every
-// position of every game in scripts/pgn and writes scripts/analysis.json.
+// Runs native Stockfish (STOCKFISH env var, default /usr/games/stockfish) at DEPTH (default 18) over
+// every position of each game in scripts/pgn that scripts/analysis.json does not have yet.
 // Scores are from White's view; mates are stored as ±(100000 - 100 * moves).
 import fs from 'fs';
 import { spawn } from 'child_process';
@@ -40,7 +40,7 @@ async function evalFen(fen) {
   if (c.isCheckmate()) return { mate: 0, cp: c.turn() === 'w' ? -100000 : 100000, best: null, pv: [] };
   if (c.isDraw()) return { cp: 0, best: null, pv: [] };
   send('position fen ' + fen);
-  send('go depth 20');
+  send(`go depth ${process.env.DEPTH || 18}`);
   const ls = await until(/^bestmove/);
   const info = ls.filter((l) => l.startsWith('info') && l.includes(' pv ')).pop();
   const sign = c.turn() === 'w' ? 1 : -1;
@@ -57,9 +57,11 @@ async function evalFen(fen) {
   return { cp, mate, best: pv[0], pv: pv.slice(0, 8), depth: +info.match(/depth (\d+)/)[1] };
 }
 
-const out = {};
+const file = dir + 'analysis.json';
+const out = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
 for (const f of fs.readdirSync(dir + 'pgn')) {
   const id = f.replace(/\.pgn$/, '');
+  if (out[id]) continue;
   const game = new Chess();
   game.loadPgn(fs.readFileSync(dir + 'pgn/' + f, 'utf8'));
   const c = new Chess();
@@ -70,6 +72,6 @@ for (const f of fs.readdirSync(dir + 'pgn')) {
   }
   out[id] = pos;
   console.log(id, pos.length, 'positions');
+  fs.writeFileSync(file, JSON.stringify(out));
 }
-fs.writeFileSync(dir + 'analysis.json', JSON.stringify(out));
 send('quit');

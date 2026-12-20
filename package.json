@@ -10,7 +10,8 @@
     "build:static": "vite build",
     "preview": "vite preview",
     "lint": "tsc --noEmit",
-    "games": "node scripts/build-games.mjs"
+    "analyze": "node scripts/analyze.mjs",
+    "games": "node --experimental-strip-types scripts/build-games.ts"
   },
   "dependencies": {
     "chess.js": "^1.4.0",

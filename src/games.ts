@@ -15,6 +15,7 @@ export interface GameMove {
   quality: Quality;
   note: string;
   moment?: string; // Opening, Plan change, Turning point, Decisive mistake
+  lossPct?: number; // only while building
 }
 
 export interface Game {
@@ -26,6 +27,9 @@ export interface Game {
   result: string;
   ending: string;
   source: string;
+  opening?: string;
+  openingPlies: number;
+  uploaded?: boolean;
   startEval: number;
   moves: GameMove[];
 }

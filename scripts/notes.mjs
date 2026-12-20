@@ -3,11 +3,7 @@
 // Moves without a hand note get a note generated from the analysis in build-games.mjs.
 export const NOTES = {
   'gukesh-carlsen-2025': {
-    white: 'Gukesh D',
-    black: 'Magnus Carlsen',
-    event: 'Norway Chess',
     ending: 'Carlsen resigned after 62.Kf4.',
-    source: 'Norway Chess 2025, round 6 PGN (github.com/codewithpom/chesscode), identical to the chess.com event export',
     moments: {
       6: { label: 'Opening', text: '4.d3 is the Anti-Berlin. Instead of 4.O-O, which allows the well-known Berlin endgame, White keeps a slow Ruy Lopez with c3, h3 and Re1 to follow. Stockfish slightly preferred 4.O-O, but the position stays balanced.' },
       34: { label: 'Plan change', text: '18.d5 closes the centre. With the pawns locked, the fight moves to the wings: Black uses the open b-file and the a-pawn on the queenside, while White looks for play with the knights. Stockfish preferred 18.b4; the position is now level.' },
@@ -18,11 +14,7 @@ export const NOTES = {
     notes: {},
   },
   'caruana-carlsen-2023': {
-    white: 'Fabiano Caruana',
-    black: 'Magnus Carlsen',
-    event: 'Norway Chess',
     ending: 'Carlsen resigned after 35.Nf6+.',
-    source: 'Norway Chess 2023 PGN (github.com/bmarius05/C-Mate, pgns/Stavanger2023.pgn)',
     moments: {
       6: { label: 'Opening', text: 'French Defence, Steinitz Variation. 4.e5 grabs space and kicks the f6 knight. White will support the e5 pawn with f4 and Nf3, while Black attacks it with ...c5 and ...Nc6. Eval about +0.4.' },
       21: { label: 'Plan change', text: '11...f6 hits back at White\'s e5 pawn, aiming to open the f-file for Black\'s rooks. Stockfish preferred 11...a5, but the game stays close (+0.5).' },
@@ -32,11 +24,7 @@ export const NOTES = {
     notes: {},
   },
   'nakamura-caruana-2024': {
-    white: 'Hikaru Nakamura',
-    black: 'Fabiano Caruana',
-    event: 'FIDE Candidates',
     ending: 'Caruana resigned after 35.Nd5.',
-    source: 'FIDE Candidates 2024 PGN (github.com/mohammedamy/Chess-Club, Candidates2024.pgn)',
     moments: {
       8: { label: 'Opening', text: 'Ruy Lopez with 5.d3. Nakamura avoids the sharp main lines and goes for a slow manoeuvring game, with the knight heading d2-f1-g3. Stockfish preferred 5.O-O; the eval is about +0.3.' },
       19: { label: 'Plan change', text: '10...d5 is Black\'s central break: Caruana opens the position to free his pieces. Stockfish preferred 10...Bb6, but the game stays level (+0.3).' },
@@ -46,11 +34,7 @@ export const NOTES = {
     notes: {},
   },
   'carlsen-nakamura-2015': {
-    white: 'Magnus Carlsen',
-    black: 'Hikaru Nakamura',
-    event: 'London Chess Classic',
     ending: 'Nakamura resigned after 78.Bxa4.',
-    source: 'London Chess Classic 2015 PGN (PgnMentor London2015.pgn, via github.com/rozim/ChessData)',
     moments: {
       18: { label: 'Opening', text: 'Slav Defence. After chasing Black\'s light-squared bishop with h3 and g4, Carlsen trades it off with 10.Nxg6 and keeps the bishop pair. Eval about +0.2.' },
       38: { label: 'Plan change', text: '20.Qxf6 trades queens. Carlsen heads for a long endgame where his two bishops can slowly squeeze Black\'s bishop and knight. Eval about +0.3.' },
@@ -61,11 +45,7 @@ export const NOTES = {
     notes: {},
   },
   'carlsen-caruana-2013': {
-    white: 'Magnus Carlsen',
-    black: 'Fabiano Caruana',
-    event: 'Tal Memorial',
     ending: 'Carlsen resigned after 62...Rf2+.',
-    source: 'Tal Memorial 2013 PGN (PgnMentor Moscow2013.pgn, via github.com/rozim/ChessData)',
     moments: {
       7: { label: 'Opening', text: 'Caruana meets Carlsen\'s quiet Réti setup (Nf3, g3, Bg2) with ...c6 and ...Bg4, a solid Slav-style structure. Eval about +0.3.' },
       32: { label: 'Plan change', text: 'Carlsen gives up a pawn: after 17...Nxc5 18.dxc5 Rxc5 Black is a pawn up, and White counts on queenside pressure with b4 and a3. Stockfish preferred 17.Nc3; the eval tips slightly to Black (-0.3).' },
@@ -75,11 +55,7 @@ export const NOTES = {
     notes: {},
   },
   'carlsen-nakamura-2013': {
-    white: 'Magnus Carlsen',
-    black: 'Hikaru Nakamura',
-    event: 'Tata Steel Masters',
     ending: 'Nakamura resigned after 31.dxe6.',
-    source: 'Tata Steel (Wijk aan Zee) 2013 PGN (PgnMentor WijkaanZee2013.pgn, via github.com/rozim/ChessData)',
     moments: {
       7: { label: 'Opening', text: 'Nakamura chooses a Kalashnikov-style Sicilian: 4...e5 kicks the d4 knight and accepts a hole on d5 in return for active piece play. Eval about +0.4.' },
       29: { label: 'Turning point', text: '15...Nf5 runs into 16.g4. Stockfish preferred 15...hxg3. White\'s edge grows to about +1.1.' },
