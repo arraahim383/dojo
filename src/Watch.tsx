@@ -4,23 +4,21 @@ import EvalBar from './EvalBar';
 import { formatEval, moveLabel, START_FEN, type Game } from './games';
 import { QualityTag } from './QualityTag';
 
-const SPEEDS = [
-  { label: 'Slow', ms: 8000 },
-  { label: 'Normal', ms: 4000 },
-  { label: 'Fast', ms: 1500 },
-];
+// Seconds per move at 1x. Slow by default so there is time to read each note.
+const BASE_MS = 6000;
+const SPEEDS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
 
 export default function Watch({ game }: { game: Game }) {
   const [shown, setShown] = useState(0); // number of moves on the board
   const [playing, setPlaying] = useState(true);
-  const [speed, setSpeed] = useState(SPEEDS[0].ms);
+  const [speed, setSpeed] = useState(1);
   const total = game.moves.length;
   const move = shown > 0 ? game.moves[shown - 1] : null;
 
   useEffect(() => {
     if (!playing) return;
     if (shown >= total) return setPlaying(false);
-    const t = setTimeout(() => setShown((s) => s + 1), shown === 0 ? 1500 : speed);
+    const t = setTimeout(() => setShown((s) => s + 1), shown === 0 ? 1500 : BASE_MS / speed);
     return () => clearTimeout(t);
   }, [playing, shown, speed, total]);
 
@@ -52,11 +50,7 @@ export default function Watch({ game }: { game: Game }) {
           </button>
           <button className="btn" onClick={() => go(shown + 1)} aria-label="Forward">▶</button>
           <button className="btn" onClick={() => go(total)} aria-label="End">⏭</button>
-          <select className="btn" value={speed} onChange={(e) => setSpeed(Number(e.target.value))} aria-label="Speed">
-            {SPEEDS.map((s) => (
-              <option key={s.ms} value={s.ms}>{s.label}</option>
-            ))}
-          </select>
+          <SpeedControl speed={speed} onChange={setSpeed} />
           <span className="text-sm text-stone-400 ml-auto">Move {Math.ceil(shown / 2)} of {Math.ceil(total / 2)}</span>
         </div>
       </div>
@@ -92,6 +86,46 @@ export default function Watch({ game }: { game: Game }) {
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+/** YouTube-style playback speed: a button showing the speed, opening a panel with -, +, a slider and presets. */
+function SpeedControl({ speed, onChange }: { speed: number; onChange: (s: number) => void }) {
+  const [open, setOpen] = useState(false);
+  const i = SPEEDS.indexOf(speed);
+  return (
+    <div className="relative">
+      <button className="btn w-16" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Playback speed">
+        {speed}x
+      </button>
+      {open && <div className="fixed inset-0 z-0" onClick={() => setOpen(false)} />}
+      {open && (
+        <div className="absolute bottom-full left-0 mb-2 z-10 w-64 rounded-lg bg-stone-900 border border-stone-700 p-3 shadow-xl">
+          <div className="text-sm text-stone-400 mb-2">Playback speed</div>
+          <div className="flex items-center gap-2">
+            <button className="btn" onClick={() => onChange(SPEEDS[Math.max(0, i - 1)])} aria-label="Slower">−</button>
+            <span className="flex-1 text-center font-semibold">{speed}x</span>
+            <button className="btn" onClick={() => onChange(SPEEDS[Math.min(SPEEDS.length - 1, i + 1)])} aria-label="Faster">+</button>
+          </div>
+          <input
+            type="range"
+            min={0}
+            max={SPEEDS.length - 1}
+            value={i}
+            onChange={(e) => onChange(SPEEDS[Number(e.target.value)])}
+            className="w-full mt-3 accent-stone-200"
+            aria-label="Speed slider"
+          />
+          <div className="flex gap-1 mt-2">
+            {[0.5, 1, 1.5, 2].map((s) => (
+              <button key={s} className={`flex-1 rounded py-1 text-sm ${s === speed ? 'bg-stone-200 text-stone-900' : 'bg-stone-700 hover:bg-stone-600'}`} onClick={() => onChange(s)}>
+                {s}x
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

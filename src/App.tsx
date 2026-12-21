@@ -3,6 +3,7 @@ import Board from './Board';
 import Play from './Play';
 import Watch from './Watch';
 import { games as builtIn, START_FEN, type Game } from './games';
+import { startMusic, stopMusic } from './music';
 import { analyseUpload, loadUploads, saveUploads, splitPgn } from './upload';
 
 export default function App() {
@@ -10,7 +11,14 @@ export default function App() {
   const [open, setOpen] = useState<{ game: Game; mode: 'watch' | 'play' } | null>(null);
   const [selected, setSelected] = useState<Game>(builtIn[0]);
   const [progress, setProgress] = useState<string | null>(null);
+  const [music, setMusic] = useState(false);
   const all = [...uploads, ...builtIn];
+
+  const toggleMusic = () => {
+    if (music) stopMusic();
+    else startMusic();
+    setMusic(!music);
+  };
 
   const upload = async (file: File) => {
     const pgns = splitPgn(await file.text());
@@ -40,6 +48,9 @@ export default function App() {
       <header className="mb-4 flex items-center gap-3">
         {open && <button className="btn" onClick={() => setOpen(null)}>← Games</button>}
         <h1 className="text-xl font-bold">Master Games</h1>
+        <button className="btn ml-auto" onClick={toggleMusic} aria-pressed={music}>
+          {music ? '♪ Music on' : '♪ Music off'}
+        </button>
       </header>
 
       {open ? (
